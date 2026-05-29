@@ -1,3 +1,5 @@
+import {Button} from '@/components/ui/button'
+
 
 function HomePage() {
     return (
@@ -15,6 +17,11 @@ function HomePage() {
             CollabAI is an enterprise collaboration platform for teams,
             projects, documents, tasks, and AI-powered knowledge workflows.
             </p>
+
+            <div className="mt-8 flex justify-center gap-4">
+                <Button>Get started</Button>
+                <Button variant="secondary">View Demo</Button>
+            </div>
         </section>
         </main>
     )

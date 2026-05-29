@@ -1,9 +1,10 @@
-import HomePage from './pages/home-page'
+import {RouterProvider} from 'react-router'
+import {router} from '@/app/Router'
 
 function App() {
 
   return (
-    <HomePage></HomePage>
+    <RouterProvider router={router}></RouterProvider>
   )
 }
 

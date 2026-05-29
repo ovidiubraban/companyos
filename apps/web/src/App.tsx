@@ -1,11 +1,9 @@
+import HomePage from './pages/home-page'
 
 function App() {
 
   return (
-    <main>
-      <h1>Collab AI</h1>
-      <p>AI-powered enterprise collaboration platform</p>
-    </main>
+    <HomePage></HomePage>
   )
 }
 

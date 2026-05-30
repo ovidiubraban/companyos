@@ -2,7 +2,7 @@ services:
   postgres:
     image: postgres:18
 
-    container_name: companyios-postgres
+    container_name: companyos-postgres
 
     environment:
       POSTGRES_DB: companyos
@@ -10,10 +10,10 @@ services:
       POSTGRES_PASSWORD: postgres
     
     ports:
-      - "5432:5432"
+      - "51214:5432"
     
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
 
 volumes:
   postgres_data:

@@ -1,4 +1,8 @@
-import { Injectable, ConflictException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -8,6 +12,24 @@ import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
+  findAll() {
+    return this.prisma.user.findMany();
+  }
+
+  async findOne(id: string) {
+    const user = await this.prisma.user.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException('Couldnt find user');
+    }
+
+    return user;
+  }
+
   async create(createUserDto: CreateUserDto) {
     try {
       return await this.prisma.user.create({
@@ -16,7 +38,7 @@ export class UsersService {
     } catch (exception) {
       if (
         exception instanceof PrismaClientKnownRequestError &&
-        exception.code == 'P2002'
+        exception.code === 'P2002'
       ) {
         throw new ConflictException('EMAIL ALREADY EXISTS');
       }
@@ -25,20 +47,13 @@ export class UsersService {
     }
   }
 
-  findAll() {
-    return this.prisma.user.findMany({
-      orderBy: {
-        createdAt: 'desc',
+  async update(id: string, updateUserDto: UpdateUserDto) {
+    return this.prisma.user.update({
+      where: {
+        id,
       },
+      data: updateUserDto,
     });
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
-  }
-
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
   }
 
   remove(id: number) {

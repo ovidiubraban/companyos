@@ -48,7 +48,7 @@ export class UsersService {
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {
-    return this.prisma.user.update({
+    return await this.prisma.user.update({
       where: {
         id,
       },
@@ -56,7 +56,12 @@ export class UsersService {
     });
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: string) {
+    await this.findOne(id);
+    return await this.prisma.user.delete({
+      where: {
+        id,
+      },
+    });
   }
 }

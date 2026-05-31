@@ -7,13 +7,21 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from '../prisma/prisma.service';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
+import { toUserResponse } from './users.mapper';
 
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  findAll() {
-    return this.prisma.user.findMany();
+  async findAll() {
+    const users = await this.prisma.user.findMany({
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+    users.map((user) => {
+      return toUserResponse(user);
+    });
   }
 
   async findOne(id: string) {
@@ -27,14 +35,16 @@ export class UsersService {
       throw new NotFoundException('Couldnt find user');
     }
 
-    return user;
+    return toUserResponse(user);
   }
 
   async create(createUserDto: CreateUserDto) {
     try {
-      return await this.prisma.user.create({
+      const user = await this.prisma.user.create({
         data: createUserDto,
       });
+
+      return toUserResponse(user);
     } catch (exception) {
       if (
         exception instanceof PrismaClientKnownRequestError &&
@@ -48,12 +58,14 @@ export class UsersService {
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {
-    return await this.prisma.user.update({
+    const user = await this.prisma.user.update({
       where: {
-        id,
+        id: id,
       },
       data: updateUserDto,
     });
+
+    return toUserResponse(user);
   }
 
   async remove(id: string) {

@@ -86,10 +86,13 @@ export class UsersService {
 
   async remove(id: string) {
     await this.findOne(id);
-    return await this.prisma.user.delete({
+    await this.prisma.user.delete({
       where: {
         id,
       },
     });
+    return {
+      message: 'User deleted',
+    };
   }
 }

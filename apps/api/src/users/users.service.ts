@@ -22,6 +22,7 @@ export class UsersService {
     users.map((user) => {
       return toUserResponse(user);
     });
+    return users;
   }
 
   async findOne(id: string) {
@@ -58,6 +59,21 @@ export class UsersService {
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {
+    await this.findOne(id);
+
+    if (updateUserDto.email) {
+      const check = await this.prisma.user.findUnique({
+        where: {
+          email: updateUserDto.email,
+        },
+      });
+      if (check && check.id !== id) {
+        throw new ConflictException(
+          'Cannot update because email already exists',
+        );
+      }
+    }
+
     const user = await this.prisma.user.update({
       where: {
         id: id,

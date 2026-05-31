@@ -8,6 +8,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from '../prisma/prisma.service';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { toUserResponse } from './users.mapper';
+import { messageResponse } from '../common/responses/message.response';
 
 @Injectable()
 export class UsersService {
@@ -91,8 +92,6 @@ export class UsersService {
         id,
       },
     });
-    return {
-      message: 'User deleted',
-    };
+    messageResponse('User deleted');
   }
 }

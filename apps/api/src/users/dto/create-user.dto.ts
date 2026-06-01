@@ -11,4 +11,8 @@ export class CreateUserDto {
   @IsString()
   @MinLength(2)
   lastName!: string;
+
+  @IsString()
+  @MinLength(8)
+  password!: string;
 }

@@ -9,6 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { toUserResponse } from './users.mapper';
 import { messageResponse } from '../common/responses/message.response';
+import argon2 from 'argon2';
 
 @Injectable()
 export class UsersService {
@@ -20,10 +21,10 @@ export class UsersService {
         createdAt: 'desc',
       },
     });
-    users.map((user) => {
+    const usersResponse = users.map((user) => {
       return toUserResponse(user);
     });
-    return users;
+    return usersResponse;
   }
 
   async findOne(id: string) {
@@ -42,8 +43,14 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto) {
     try {
+      const passwordHash = await argon2.hash(createUserDto.password);
       const user = await this.prisma.user.create({
-        data: createUserDto,
+        data: {
+          email: createUserDto.email,
+          firstName: createUserDto.firstName,
+          lastName: createUserDto.lastName,
+          passwordHash: passwordHash,
+        },
       });
 
       return toUserResponse(user);
@@ -92,6 +99,6 @@ export class UsersService {
         id,
       },
     });
-    messageResponse('User deleted');
+    return messageResponse('User deleted');
   }
 }

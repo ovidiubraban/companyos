@@ -41,6 +41,20 @@ export class UsersService {
     return toUserResponse(user);
   }
 
+  async findByEmail(email: string) {
+    const user = await this.prisma.user.findUnique({
+      where: {
+        email: email,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException('Didnt find user');
+    }
+
+    return user;
+  }
+
   async create(createUserDto: CreateUserDto) {
     try {
       const passwordHash = await argon2.hash(createUserDto.password);

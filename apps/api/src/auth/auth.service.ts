@@ -6,7 +6,7 @@ import { UnauthorizedException } from '@nestjs/common';
 import { toUserResponse } from '../users/users.mapper';
 import { JwtService } from '@nestjs/jwt';
 import argon2 from 'argon2';
-
+import type { AuthenticatedUser } from './types/authenticated-user.type';
 @Injectable()
 export class AuthService {
   constructor(
@@ -27,7 +27,7 @@ export class AuthService {
     }
 
     const isPasswordValid = await argon2.verify(
-      existingUser.passwordHash || '',
+      (existingUser.passwordHash as string) || '',
       loginUserDto.password,
     );
 
@@ -45,5 +45,11 @@ export class AuthService {
       user: toUserResponse(existingUser),
       accessToken,
     };
+  }
+
+  async getMe(user: AuthenticatedUser) {
+    const found = this.usersService.findOne(user.userId);
+    // NotFoundException already handles by this.usersService.findOne
+    return found;
   }
 }

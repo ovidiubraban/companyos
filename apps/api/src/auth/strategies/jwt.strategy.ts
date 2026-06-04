@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, ExtractJwt } from 'passport-jwt';
 import type { AuthenticatedUser } from '../types/authenticated-user.type';
+import { ConfigService } from '@nestjs/config';
 
 type jwtPayload = {
   sub: string;
@@ -11,13 +12,14 @@ type jwtPayload = {
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor() {
+  constructor(private readonly configService: ConfigService) {
     const superObj = {
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secretOrKey: 'dev-secret',
+      secretOrKey: configService.getOrThrow<string>('JWT'),
     };
     super(superObj);
   }
+
   validate(payload: jwtPayload): AuthenticatedUser {
     return {
       userId: payload.sub,

@@ -1,8 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { RegisterUserDto } from './dto/register-user.dto';
 import { LoginUserDto } from './dto/login-user.dto';
-import { UnauthorizedException } from '@nestjs/common';
 import { toUserResponse } from '../users/users.mapper';
 import { JwtService } from '@nestjs/jwt';
 import argon2 from 'argon2';
@@ -27,7 +26,7 @@ export class AuthService {
     }
 
     const isPasswordValid = await argon2.verify(
-      (existingUser.passwordHash as string) || '',
+      existingUser.passwordHash,
       loginUserDto.password,
     );
 

@@ -2,6 +2,7 @@ import {
   Injectable,
   ConflictException,
   NotFoundException,
+  ForbiddenException,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -10,6 +11,8 @@ import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { toUserResponse } from './users.mapper';
 import { messageResponse } from '../common/responses/message.response';
 import argon2 from 'argon2';
+import { AuthenticatedUser } from '../auth/types/authenticated-user.type';
+import { UserRole } from '../../generated/prisma/enums';
 
 @Injectable()
 export class UsersService {
@@ -39,6 +42,14 @@ export class UsersService {
     }
 
     return toUserResponse(user);
+  }
+
+  async findOneForRequester(id: string, requester: AuthenticatedUser) {
+    if (requester.role == UserRole.MEMBER && requester.userId != id) {
+      throw new ForbiddenException('You dont have access to this user');
+    }
+
+    return await this.findOne(id);
   }
 
   async findByEmail(email: string) {

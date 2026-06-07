@@ -3,11 +3,12 @@ import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, ExtractJwt } from 'passport-jwt';
 import type { AuthenticatedUser } from '../types/authenticated-user.type';
 import { ConfigService } from '@nestjs/config';
+import { UserRole } from '../../../generated/prisma/enums';
 
 type jwtPayload = {
   sub: string;
   email: string;
-  role: string;
+  role: UserRole;
 };
 
 @Injectable()

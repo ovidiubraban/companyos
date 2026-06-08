@@ -18,7 +18,7 @@ export class AuthService {
   }
 
   async login(loginUserDto: LoginUserDto) {
-    const existingUser = await this.usersService.findByEmail(
+    const existingUser = await this.usersService.findByEmailForAuth(
       loginUserDto.email,
     );
     if (!existingUser) {

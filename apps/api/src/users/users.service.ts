@@ -52,7 +52,7 @@ export class UsersService {
     return await this.findOne(id);
   }
 
-  async findByEmail(email: string) {
+  async findByEmailForAuth(email: string) {
     const user = await this.prisma.user.findUnique({
       where: {
         email: email,
@@ -60,7 +60,7 @@ export class UsersService {
     });
 
     if (!user) {
-      throw new NotFoundException('Didnt find user');
+      return null;
     }
 
     return user;

@@ -24,12 +24,11 @@ export class OrganizationService {
             slug: slug,
           },
         });
-
         await tx.organizationMember.create({
           data: {
             userId: requiredUser.userId,
             organizationId: createOrganization.id,
-            role: OrganizationRole.MEMBER,
+            role: OrganizationRole.OWNER,
           },
         });
 

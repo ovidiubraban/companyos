@@ -1,14 +1,6 @@
-type UserResponseInput = {
-  id: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  role: string;
-  createdAt: Date;
-  updatedAt: Date;
-};
+import { User } from '../../generated/prisma/client';
 
-export function toUserResponse(user: UserResponseInput) {
+export function toUserResponse(user: User) {
   return {
     id: user.id,
     email: user.email,

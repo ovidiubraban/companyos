@@ -1,0 +1,25 @@
+meta {
+  name: register
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/auth/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstName": "ovi",
+    "lastName": "braban",
+    "email": "ovidiubraban@gmail.com",
+    "password": "12345678"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

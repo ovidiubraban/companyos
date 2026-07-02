@@ -1,0 +1,26 @@
+meta {
+  name: organizations
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:3000/organizations
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbXIzanBpOG8wMDAxYjB2cHcwMXo5aGxjIiwiZW1haWwiOiJvdmlkaXVicmFiYW5AZ21haWwuY29tIiwicm9sZSI6Ik1FTUJFUiIsImlhdCI6MTc4Mjk5OTM1NSwiZXhwIjoxNzgzMDAwMjU1fQ.8D6ozDXUMNRQIUL7p30o0wPaw2Kmog0PsoJ9-yLBqXw
+}
+
+body:json {
+  {
+    "name": "MyOrganization"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
